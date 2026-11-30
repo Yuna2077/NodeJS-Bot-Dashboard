@@ -98,6 +98,20 @@ export async function run(token) {
 */
 export async function put_commands(restClient, clientId) {
   log("Attempting to put commands")
+
+  // Check for commands that share a name and return when true.
+  var cached = [];
+  let shared = false;
+  for (var [key, value] of Object.entries(modules))
+  {
+    if (cached.includes(value.data.name)) { shared = true; break; };
+    cached.push(value.data.name);
+  };
+  if (shared) {
+    log("- Failed to put commands, atleast two commands share a name.");
+    return;
+  };
+
   var formatted = Object.values(modules).map(cmd => ({
     ...cmd.data,
 

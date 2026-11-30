@@ -159,7 +159,7 @@ setInterval(() => {
 //#endregion
 
 log("- Starting app log listener.");
-listenOnLog(function() { window.ui_log = getLogsStringedReversed(5); });
+listenOnLog(function() { window.ui_log = getLogsStringedReversed(10); });
 
 
 log("- Starting window.");
