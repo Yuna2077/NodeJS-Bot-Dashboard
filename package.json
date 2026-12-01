@@ -1,6 +1,6 @@
 {
     "name": "NodeJS-Bot-Interface",
-    "version": "2026.11.24",
+    "version": "found in env.js",
     "main": "src/main.js",
     "type": "module",
     "dependencies": {

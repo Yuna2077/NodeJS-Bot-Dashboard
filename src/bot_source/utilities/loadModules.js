@@ -8,7 +8,7 @@ export async function loadModulesFromFolder(sourceDir) {
 
     async function walk(dir) {
         if (!existsSync(dir)) {
-            log("Skipping missing directory: " + dir);
+            log("load_modules: Skipping missing directory: " + dir);
             return;
         }
 
@@ -25,7 +25,7 @@ export async function loadModulesFromFolder(sourceDir) {
                     var imported = await import(`file://${itemPath}`);
                     modules[moduleName] = imported.default || imported;
                 } catch (err) {
-                    log("- Failed to load module at path: " + itemPath + " with error:\n" + err);
+                    log("load_modules: Module failed to load:\nPath:" + itemPath + "\nError:" + err);
                     logSave();
                 }
             }

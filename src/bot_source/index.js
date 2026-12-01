@@ -18,7 +18,6 @@ var DISCORD_ERRORS = {
  * @return {{ client: Client, restClient: RestClient}} Returns client + restClient of the bot.
 */
 export async function run(token) {
-  log("Attempting to run bot");
   // main login stuff
   var client = new Client({
     intents: [
@@ -28,23 +27,19 @@ export async function run(token) {
     ]
   });
 
-  log("- Creating restClient");
   var restClient = new REST({ version: "10" }).setToken(token);
 
-  log("- Attempting to log in");
   try {
     await client.login(token);
   } catch (err) {
-    console.error("Bot failed to start with error:\n" + err);
-    log("- Loggin failed with error:\n" + err);
+    log("run: login failed:\n" + err);
     logSave();
     throw err;
   };
 
   // load modules
-  log("- Gathering command modules");
   modules = await loadModulesFromFolder("./src/bot_source/commands");
-  log("- - Loaded " + modules.lenght + " modules");
+  log("run: loaded " + modules.lenght + " command modules");
 
   // handle interactions
   client.on('interactionCreate', async (interaction) => {
@@ -82,8 +77,6 @@ export async function run(token) {
       await interaction.editReply({ content: "Command errored while trying to process, please try later again!\n" + err, flags: 64 });
     };
   });
-  log("- Listening to 'interactionCreate'")
-  log("- Successfully run the bot.")
 
   return {
     client: client,
@@ -97,8 +90,6 @@ export async function run(token) {
  * @return {null}
 */
 export async function put_commands(restClient, clientId) {
-  log("Attempting to put commands")
-
   // Check for commands that share a name and return when true.
   var cached = [];
   let shared = false;
@@ -108,7 +99,7 @@ export async function put_commands(restClient, clientId) {
     cached.push(value.data.name);
   };
   if (shared) {
-    log("- Failed to put commands, atleast two commands share a name.");
+    log("put_commands failed: atleast two commands share a name.");
     return;
   };
 
@@ -128,7 +119,7 @@ export async function put_commands(restClient, clientId) {
       { body: formatted }
     );
   } catch(err) {
-    log("- Failed to put commands with error:\n" + err);
+    log("put_commands: failed with error:\n" + err);
     logSave();
     throw err;
   };
@@ -139,11 +130,10 @@ export async function put_commands(restClient, clientId) {
  * @returns {null}
 */
 export async function shutdown(client) {
-  log("Attempting to shutdown client");
   try {
     await client.destroy();
   } catch(err) {
-    log("- Failed shutdown client with error:\n" + err);
+    log("shutdown failed:\n" + err);
     logSave();
     throw err;
   }

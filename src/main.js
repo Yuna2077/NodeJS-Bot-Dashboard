@@ -51,28 +51,25 @@ var DebounceFunction = async function (n, c) {
  HANDLE WINDOW
  • • • • • • • • • • • • • • 
 */
-log("Setting up window");
+log("Starting...");
 let window = new AppWindow();
 window.ui_header_version = APP_VERSION;
 
-log("- Setting up window commands.");
 //#region Window Functions
 window.request_bot_start = async function (restart = false) {
   if (client !== null) return log("- Request failed, client is already present.");
-  log("Request bot start.");
-  log("- Is restart: " + restart);
+  log("Request: Start");
   DebounceFunction("request_bot", async function () {
     if (!restart) window.ui_status_online = "Starting...";
     try {
-      log("- Attempting to start.");
       var returned = await run(BOT_TOKEN);
       client = returned.client;
       restClient = returned.restClient;
       window.bot_online = true;
-      log("- Successfully started.");
+      log("Request: Successfully started.");
       if (!restart) window.ui_status_online = "Online";
     } catch(err) {
-      log("- Failed to start: " + err);
+      log("Request: Failed to start: " + err);
       logSave();
       throw err;
     };
@@ -81,24 +78,18 @@ window.request_bot_start = async function (restart = false) {
 
 window.request_bot_stop = async function (restart = false) {
   if (client === null) return log("- Request failed, no client found.");
-  log("Request bot stop.");
-  log("- Is restart: " + restart);
+  log("Request: Stop");
   DebounceFunction("request_bot", async function () {
     if (!restart) window.ui_status_online = "Stopping...";
     try {
-      log("- Attempting to stop.");
-      client = await shutdown(client);
+      await shutdown(client);
       client = null;
       restClient = null;
       window.bot_online = false;
-      log("- Successfully stopped.");
-      if (!restart) {
-        window.ui_status_online = "Offline";
-        logSave();
-        logReset();
-      };
+      log("Request: Successfully Stopped.");
+      if (!restart) { logSave(); logReset(); };
     } catch(err) {
-      log("- Failed to stop: " + err);
+      log("Request: Failed to stop: " + err);
       logSave();
       throw err;
     };
@@ -106,29 +97,27 @@ window.request_bot_stop = async function (restart = false) {
 }
 
 window.request_bot_restart = async function () {
-  log("Request bot restart.");
+  log("Request: Restart");
   DebounceFunction("request_bot", async function () {
     window.ui_status_online = "Restarting...";
-    log("- Attempting to restart.");
     if (client) await window.request_bot_stop(true);
     await window.request_bot_start(true);
     window.ui_status_online = "Online";
-    log("- Successfully restarted.");
+    log("Request: Successfully restarted.");
   });
 }
 
 
 window.request_bot_put_commands = async function () {
   if (client === null) return;
-  log("Request bot put commands.");
+  log("Request: Putting commands");
   DebounceFunction("request_bot", async function () {
     try {
-      log("- Attemting to put commands.");
       await put_commands(restClient, BOT_CLIENT_ID);
       window.ui_status_online = "Online";
-      log("- Successfully put commands.");
+      log("Request: Successfully put commands.");
     } catch(err) {
-      log("- Failed to put commands: " + err);
+      log("Request: Failed put commands: " + err);
       logSave();
       throw err;
     };
@@ -138,7 +127,7 @@ window.request_bot_put_commands = async function () {
 
 
 //#region App Loop
-log("- Starting app loop");
+log("Startup: Starting app loop.");
 setInterval(() => {
   var memory = process.memoryUsage();
   var cpu = process.cpuUsage();
@@ -158,9 +147,9 @@ setInterval(() => {
 }, 1000);
 //#endregion
 
-log("- Starting app log listener.");
+log("Startup: Listening to logs.");
 listenOnLog(function() { window.ui_log = getLogsStringedReversed(10); });
 
 
-log("- Starting window.");
+log("Startup: Starting window");
 await window.run();

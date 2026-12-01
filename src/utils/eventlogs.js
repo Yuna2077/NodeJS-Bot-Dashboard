@@ -58,7 +58,10 @@ export function listenOnLog(c) {
  * @returns {void}
 */
 export function log(s) {
-  logs.push(s);
+  var date = new Date().toLocaleTimeString();
+  var str =  date + " - " + s;
+
+  logs.push(str);
   logEmitter.emit("onLog");
 };
 
@@ -71,7 +74,7 @@ export function logSave() {
 
   var str = getLogsStringed();
   var date = new Date();
-  var nameStr = [date.getFullYear(),"-", date.getMonth(), "-", date.getDay()].join("");
+  var nameStr = [date.getUTCFullYear(),"-", date.getUTCMonth(), "-", date.getUTCDay()].join("");
 
   let attempts = 0;
   var saveTo = "./src/logs/";
