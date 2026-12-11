@@ -1,6 +1,6 @@
 // Import stuff
 import { AppWindow } from "../ui/app-window.slint";
-import { run, shutdown, put_commands, update_command_modules } from "./bot_source/index.js";
+import { run, shutdown, put_commands } from "./bot_source/index.js";
 import { log, logReset, logSave, listenOnLog, getLogsStringedReversed } from "./utils/eventlogs.js";
 import {
   BOT_TOKEN,
@@ -8,6 +8,7 @@ import {
   APP_VERSION,
   APP_LIMIT_MEMORY
 } from "./env.js"; // i honestly dont know why i should use the dotenv "extension"
+import { exit } from "process";
 
 
 // Variables
@@ -128,6 +129,7 @@ window.request_bot_put_commands = async function () {
 
 //#region App Loop
 log("Startup: Starting app loop.");
+let bitchCount = 0;
 setInterval(() => {
   var memory = process.memoryUsage();
   var cpu = process.cpuUsage();
@@ -140,6 +142,8 @@ setInterval(() => {
 
   window.ui_status_bot_uptime_counter = (client) ? window.ui_status_bot_uptime_counter + 1 : 0;
   window.ui_status_bot_uptime = SecondsToTime(window.ui_status_bot_uptime_counter);
+  bitchCount++;
+  log(bitchCount);
 
   if (memory > parseInt(APP_LIMIT_MEMORY, 10)) {
     process.exit(1);

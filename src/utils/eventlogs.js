@@ -29,7 +29,8 @@ export function getLogsRaw() {
 export function getLogsStringedReversed(n) {
   var l = logs.lenght;
   if (!n) n = l;
-  return logs.reverse().slice(0, n).join("\n");
+  var copy = [...logs]; // Copy the array else it will start messing with the logs T-T
+  return copy.reverse().slice(0, n).join("\n");
 };
 
 /**
@@ -40,7 +41,8 @@ export function getLogsStringedReversed(n) {
 export function getLogsStringed(n) {
   var l = logs.lenght;
   if (!n) n = l;
-  return logs.reverse().slice(0, n).reverse().join("\n");
+  var copy = [...logs]; // Copy the array else it will start messing with the logs T-T
+  return copy.reverse().slice(0, n).reverse().join("\n");
 };
 
 /**
