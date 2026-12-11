@@ -129,7 +129,6 @@ window.request_bot_put_commands = async function () {
 
 //#region App Loop
 log("Startup: Starting app loop.");
-let bitchCount = 0;
 setInterval(() => {
   var memory = process.memoryUsage();
   var cpu = process.cpuUsage();
@@ -143,7 +142,6 @@ setInterval(() => {
   window.ui_status_bot_uptime_counter = (client) ? window.ui_status_bot_uptime_counter + 1 : 0;
   window.ui_status_bot_uptime = SecondsToTime(window.ui_status_bot_uptime_counter);
   bitchCount++;
-  log(bitchCount);
 
   if (memory > parseInt(APP_LIMIT_MEMORY, 10)) {
     process.exit(1);
