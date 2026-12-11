@@ -1,12 +1,12 @@
 /**
- * eventlogs - V1 - ©2026 Yuna2077
+ * eventlogs - V1.1 - ©2026 Yuna2077
  * made by @Yuna2077
 */
 
 
-import { writeFile, appendFile, open, write } from "fs";
+import { writeFile } from "fs";
 import { EventEmitter } from "node:events";
-import { appendFileSync, existsSync } from "node:fs";
+import { existsSync } from "node:fs";
 
 class MyEmitter extends EventEmitter {};
 
