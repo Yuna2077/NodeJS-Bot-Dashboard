@@ -82,7 +82,7 @@ export async function run(token) {
     client: client,
     restClient: restClient
   };
-}
+};
 
 /**
  * Puts up commands using the restClient

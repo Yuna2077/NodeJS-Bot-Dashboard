@@ -1,6 +1,6 @@
 // Import stuff
 import { AppWindow } from "../ui/app-window.slint";
-import { run, shutdown, put_commands } from "./bot_source/index.js";
+import { run, shutdown, put_commands, update_command_modules } from "./bot_source/index.js";
 import { log, logReset, logSave, listenOnLog, getLogsStringedReversed } from "./utils/eventlogs.js";
 import {
   BOT_TOKEN,
@@ -74,7 +74,7 @@ window.request_bot_start = async function (restart = false) {
       throw err;
     };
   });
-}
+};
 
 window.request_bot_stop = async function (restart = false) {
   if (client === null) return log("- Request failed, no client found.");
@@ -94,7 +94,7 @@ window.request_bot_stop = async function (restart = false) {
       throw err;
     };
   });
-}
+};
 
 window.request_bot_restart = async function () {
   log("Request: Restart");
@@ -105,7 +105,7 @@ window.request_bot_restart = async function () {
     window.ui_status_online = "Online";
     log("Request: Successfully restarted.");
   });
-}
+};
 
 
 window.request_bot_put_commands = async function () {
@@ -122,7 +122,7 @@ window.request_bot_put_commands = async function () {
       throw err;
     };
   });
-}
+};
 //#endregion
 
 

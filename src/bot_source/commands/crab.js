@@ -22,8 +22,9 @@ export default {
       } else {
         break;
       }
-    };
+    }; successCount++;
+    str = `<@${interaction.user.id}> Found ${successCount} crabs!\n` + str;
 
     interaction.editReply(str);
   }
-}
+};
